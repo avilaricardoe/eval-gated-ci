@@ -8,7 +8,7 @@ A prompt edit is a code change with no compile error and no failing unit test. T
 
 1. Your workflow runs your eval suite and writes a score file.
 2. This action compares the score against a baseline file committed in your repo.
-3. If the score regresses more than the allowed threshold, the job fails and the merge is blocked.
+3. When the score regresses past the allowed threshold, the job fails, and the merge stays blocked.
 4. When a PR legitimately changes behavior, it updates the baseline file in the same PR, so reviewers see the eval change the way they see a lockfile change.
 
 ## Usage
@@ -61,4 +61,4 @@ Start with the noise. Run your suite five times on the same commit; the spread y
 - [ai-release-readiness-framework](https://github.com/avilaricardoe/ai-release-readiness-framework): the release process around the gate.
 - [model-swap-checklist](https://github.com/avilaricardoe/model-swap-checklist): the runbook for when the model, not the prompt, changes.
 
-Maintained by Ricardo Avila, AI delivery lead and senior TPM in Austin, TX. More at [512ai.co](https://512ai.co).
+Maintained by Ricardo Avila. I work as an AI delivery lead and senior TPM in Austin, TX; more at [512ai.co](https://512ai.co).
