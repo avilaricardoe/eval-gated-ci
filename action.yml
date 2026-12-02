@@ -1,0 +1,31 @@
+name: "Eval Gated CI"
+description: "Fail the job when an AI eval score regresses past a committed baseline."
+author: "Ricardo Avila"
+
+inputs:
+  score-file:
+    description: "Path to the score file your eval run produced (JSON with a score key, or a bare number)."
+    required: true
+  baseline-file:
+    description: "Path to the committed baseline file (same format)."
+    required: true
+  max-regression:
+    description: "How far the score may fall below the baseline before the job fails."
+    required: false
+    default: "0.02"
+  higher-is-better:
+    description: "Set to false for metrics where lower is better, such as error rate."
+    required: false
+    default: "true"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Compare score against baseline
+      shell: bash
+      run: >
+        python3 "${{ github.action_path }}/compare.py"
+        --score-file "${{ inputs.score-file }}"
+        --baseline-file "${{ inputs.baseline-file }}"
+        --max-regression "${{ inputs.max-regression }}"
+        --higher-is-better "${{ inputs.higher-is-better }}"

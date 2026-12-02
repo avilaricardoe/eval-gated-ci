@@ -1,0 +1,33 @@
+# Example: block merges on eval regression.
+# Put this in .github/workflows/eval-gate.yml in your repo.
+
+name: Eval gate
+
+on:
+  pull_request:
+    paths:
+      - "prompts/**"
+      - "evals/**"
+      - "src/**"
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run evals
+        # Replace with your eval command. It must write a score file
+        # shaped like {"score": 0.94} or a bare number.
+        run: python3 evals/run.py --out score.json
+        env:
+          # Your model provider key, if the evals call a live model.
+          MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+
+      - name: Gate on regression
+        uses: avilaricardoe/eval-gated-ci@v1
+        with:
+          score-file: score.json
+          baseline-file: evals/baseline.json
+          max-regression: "0.02"
+          higher-is-better: "true"
